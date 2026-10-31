@@ -81,6 +81,14 @@ checksum and expected summary.
 
 1. Add a `.env` file to the project root. Set the following environment variables in it as strings, to the correct values. `DB_NAME` is the primary checkout database; shared local Postgres listens on `127.0.0.1:5433`.
 
+Generate a fresh pair of HMAC keys for each `.env` file with
+`node tools/generate-hmac-env-keys.mjs`. It writes the values to
+`tools/hmac-keys.env` with owner-only permissions and refuses to overwrite an
+existing file. Copy the values into the intended `.env` file, then remove the
+generated file when finished. Each key comes from 32 cryptographically random
+bytes; `OTP_HMAC_KEY` is base64url encoded and `EMAIL_REQUEST_IP_HMAC_KEY` is
+hex encoded. Encrypt the `.env` file using the steps below.
+
 ```
 DB_NAME="<primary_checkout_database>"
 DB_HOST="127.0.0.1"

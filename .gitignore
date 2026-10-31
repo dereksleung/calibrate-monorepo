@@ -6,6 +6,7 @@ dist
 *.tsbuildinfo
 .env.keys*
 .env.local
+tools/hmac-keys.env
 .worktree-dev.json
 .worktree-dev.json.*.tmp
 .local.env
