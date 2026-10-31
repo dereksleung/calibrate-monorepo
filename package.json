@@ -44,7 +44,8 @@
     "typescript": "6.0.3",
     "typescript-eslint": "8.59.0",
     "vite": "7.3.2",
-    "vitest": "4.1.5"
+    "vitest": "4.1.5",
+    "wrangler": "4.147.0"
   },
   "nx": {
     "includedScripts": [],
